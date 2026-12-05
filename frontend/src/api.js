@@ -1,5 +1,5 @@
 
-const API_BASE_URL = "http://localhost:8000/api";
+const API_BASE_URL = "https://staybnb-cg0s.onrender.com/api";
 
 export async function fetchProperties() {
     const response = await fetch(`${API_BASE_URL}/properties`);
