@@ -28,10 +28,20 @@ const reviewRoutes = require("./routes/reviewRoutes");
 const app = express();
 
 // Middleware
-app.use(cors({
-    origin: "http://localhost:5173"
-}));
+const allowedOrigins = [
+    "http://localhost:5173",
+    "https://staybnb-liart.vercel.app"
+];
 
+app.use(cors({
+    origin: function (origin, callback) {
+        if (!origin || allowedOrigins.includes(origin)) {
+            callback(null, true);
+        } else {
+            callback(new Error("Not allowed by CORS"));
+        }
+    }
+}));
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
