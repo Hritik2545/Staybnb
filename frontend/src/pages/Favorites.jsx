@@ -4,6 +4,39 @@ import { Link, useNavigate } from "react-router-dom";
 import { fetchFavorites, removeFavorite } from "../api";
 import "../Auth.css";
 
+const BACKEND_URL = "https://staybnb-cg0s.onrender.com";
+
+function getImageUrl(property) {
+    if (!property) {
+        return "https://placehold.co/600x400?text=No+Image";
+    }
+
+    // Get cover image first, otherwise use the first available image
+    const coverImage =
+        property.images?.find((img) => img.isCover) ||
+        property.images?.[0];
+
+    const image =
+        (typeof coverImage === "string" ? coverImage : null) ||
+        coverImage?.imageUrl ||
+        coverImage?.url ||
+        coverImage?.path ||
+        property.image ||
+        property.imageUrl;
+
+    if (!image) {
+        return "https://placehold.co/600x400?text=No+Image";
+    }
+
+    // Keep external image URLs unchanged
+    if (image.startsWith("http://") || image.startsWith("https://")) {
+        return image;
+    }
+
+    // Convert relative backend image paths into complete URLs
+    return `${BACKEND_URL}${image.startsWith("/") ? "" : "/"}${image}`;
+}
+
 function Favorites() {
     const navigate = useNavigate();
 
@@ -54,7 +87,8 @@ function Favorites() {
 
             setFavorites((current) =>
                 current.filter(
-                    (favorite) => Number(favorite.propertyId) !== Number(propertyId)
+                    (favorite) =>
+                        Number(favorite.propertyId) !== Number(propertyId)
                 )
             );
         } catch (err) {
@@ -63,7 +97,11 @@ function Favorites() {
     }
 
     if (loading) {
-        return <p className="favorites-message">Loading your favorites...</p>;
+        return (
+            <p className="favorites-message">
+                Loading your favorites...
+            </p>
+        );
     }
 
     return (
@@ -80,6 +118,7 @@ function Favorites() {
 
             <main className="favorites-content">
                 <h1>My Favorites ❤️</h1>
+
                 <p className="favorites-subtitle">
                     Your saved places, all in one spot.
                 </p>
@@ -90,7 +129,10 @@ function Favorites() {
                     <div className="favorites-empty">
                         <span>♡</span>
                         <h2>No favorites yet</h2>
-                        <p>Explore Staybnb and save places you love.</p>
+                        <p>
+                            Explore Staybnb and save places you love.
+                        </p>
+
                         <Link to="/" className="explore-button">
                             Explore stays
                         </Link>
@@ -102,24 +144,31 @@ function Favorites() {
 
                             if (!property) return null;
 
-                            const image =
-                                property.image ||
-                                property.imageUrl ||
-                                "https://images.unsplash.com/photo-1613977257363-707ba9348227?auto=format&fit=crop&w=900&q=80";
+                            const image = getImageUrl(property);
 
                             return (
-                                <article className="favorite-card" key={favorite.propertyId}>
+                                <article
+                                    className="favorite-card"
+                                    key={favorite.propertyId}
+                                >
                                     <div className="favorite-card-image">
                                         <img
                                             src={image}
-                                            alt={property.title}
+                                            alt={property.title || "Property"}
                                             loading="lazy"
+                                            onError={(e) => {
+                                                e.currentTarget.onerror = null;
+                                                e.currentTarget.src =
+                                                    "https://placehold.co/600x400?text=Image+Not+Available";
+                                            }}
                                         />
 
                                         <button
                                             className="favorite-remove-button"
                                             onClick={() =>
-                                                handleRemove(favorite.propertyId)
+                                                handleRemove(
+                                                    favorite.propertyId
+                                                )
                                             }
                                             aria-label="Remove from favorites"
                                         >
@@ -129,10 +178,15 @@ function Favorites() {
 
                                     <div className="favorite-card-details">
                                         <h3>{property.title}</h3>
+
                                         <p>{property.location}</p>
+
                                         <p className="favorite-card-price">
                                             <strong>
-                                                ₹{Number(property.price).toLocaleString("en-IN")}
+                                                ₹
+                                                {Number(
+                                                    property.price
+                                                ).toLocaleString("en-IN")}
                                             </strong>{" "}
                                             night
                                         </p>

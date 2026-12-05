@@ -2,6 +2,36 @@
 import { Link, useLocation } from "react-router-dom";
 import "../App.css";
 
+const BACKEND_URL = "https://staybnb-cg0s.onrender.com";
+
+function getImageUrl(property) {
+    if (!property) {
+        return "https://placehold.co/600x400?text=No+Image";
+    }
+
+    const coverImage =
+        property.images?.find((img) => img.isCover) ||
+        property.images?.[0];
+
+    const image =
+        (typeof coverImage === "string" ? coverImage : null) ||
+        coverImage?.imageUrl ||
+        coverImage?.url ||
+        coverImage?.path ||
+        property.image ||
+        property.imageUrl;
+
+    if (!image) {
+        return "https://placehold.co/600x400?text=No+Image";
+    }
+
+    if (image.startsWith("http://") || image.startsWith("https://")) {
+        return image;
+    }
+
+    return `${BACKEND_URL}${image.startsWith("/") ? "" : "/"}${image}`;
+}
+
 function BookingConfirmation() {
     const location = useLocation();
 
@@ -14,8 +44,15 @@ function BookingConfirmation() {
             <div className="booking-confirmation-page">
                 <div className="confirmation-card">
                     <h2>No booking confirmation found</h2>
-                    <p>Please check your bookings to see your reservation.</p>
-                    <Link to="/my-bookings" className="confirmation-button">
+
+                    <p>
+                        Please check your bookings to see your reservation.
+                    </p>
+
+                    <Link
+                        to="/my-bookings"
+                        className="confirmation-button"
+                    >
                         My Bookings
                     </Link>
                 </div>
@@ -24,18 +61,20 @@ function BookingConfirmation() {
     }
 
     const checkIn = confirmation.checkIn || booking?.checkIn;
+
     const checkOut =
-        confirmation.checkOut || booking?.checkout || booking?.checkOut;
+        confirmation.checkOut ||
+        booking?.checkout ||
+        booking?.checkOut;
+
     const guests = confirmation.guests || booking?.guests;
+
     const totalPrice =
         booking?.totalPrice ?? confirmation.totalPrice ?? 0;
 
     const bookingId = booking?.id;
 
-    const image =
-        property.image ||
-        property.imageUrl ||
-        "https://images.unsplash.com/photo-1613977257363-707ba9348227?auto=format&fit=crop&w=900&q=80";
+    const image = getImageUrl(property);
 
     return (
         <div className="booking-confirmation-page">
@@ -58,11 +97,19 @@ function BookingConfirmation() {
                     <img
                         src={image}
                         alt={property.title || "Booked property"}
+                        onError={(e) => {
+                            e.currentTarget.onerror = null;
+                            e.currentTarget.src =
+                                "https://placehold.co/600x400?text=Image+Not+Available";
+                        }}
                     />
 
                     <div>
                         <h2>{property.title || "Your booked stay"}</h2>
-                        <p>{property.location || "Location unavailable"}</p>
+
+                        <p>
+                            {property.location || "Location unavailable"}
+                        </p>
                     </div>
                 </div>
 
@@ -91,7 +138,10 @@ function BookingConfirmation() {
                 </div>
 
                 <div className="confirmation-actions">
-                    <Link to="/my-bookings" className="confirmation-button">
+                    <Link
+                        to="/my-bookings"
+                        className="confirmation-button"
+                    >
                         View My Bookings
                     </Link>
 
