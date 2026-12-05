@@ -15,22 +15,40 @@ The application includes a React frontend, a Node.js and Express backend, and a 
 ![Homepage](screenshots/HOMEPAGE.png)
 
 ### 2. Login Page
-![Login Page](screenshots/LOGIN_SCREEN.png)
+![Login Page](screenshots/LOGIN.png)
 
 ### 3. Registration Page
-![Registration Page](screenshots/REGISTER_SCREEN.png)
+![Registration Page](screenshots/REGISTER.png)
 
-### 4. Property Details
-![Property Details](screenshots/property-details.png)
+### Property Details Page
+
+**Property Details – Image 1**
+
+![Property Details 1](screenshots/PD1.png)
+
+**Property Details – Image 2**
+
+![Property Details 2](screenshots/PD2.png)
+
+**Property Details – Image 3**
+
+![Property Details 3](screenshots/PD3.png)
+
+**Property Details – Image 4**
+
+![Property Details 4](screenshots/PD4.png)
 
 ### 5. Booking Confirmation
-![Booking Confirmation](screenshots/booking-confirmation.png)
+![Booking Confirmation](screenshots/BookinGC.png)
 
 ### 6. My Bookings
-![My Bookings](screenshots/my-bookings.png)
+![My Bookings](screenshots/BOOKINGS.png)
 
 ### 7. Host Dashboard
-![Host Dashboard](screenshots/HOST_DASHBOARD.png)
+![Host Dashboard](screenshots/HOSTDASHBOARD.png)
+
+### 8. My Favorites
+![My Favorites](screenshots/FAVORITES.png)
 
 
 ### User Features
