@@ -13,7 +13,7 @@ import {
 import "leaflet/dist/leaflet.css";
 import "../App.css";
 
-const BACKEND_URL = "http://localhost:8000";
+const BACKEND_URL = "https://staybnb-cg0s.onrender.com";
 
 // Get today's date in local YYYY-MM-DD format
 function getTodayDate() {
