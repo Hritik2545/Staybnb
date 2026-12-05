@@ -17,7 +17,7 @@ const PropertyImage = require("./models/PropertyImage");
 const Review = require("./models/Review");
 
 // Import routes
-const authRoutes = require("./Routes/authRoutes");
+const authRoutes = require("./routes/authRoutes");
 const propertyRoutes = require("./Routes/propertyRoutes");
 const favoriteRoutes = require("./Routes/favoriteRoutes");
 const bookingRoutes = require("./Routes/bookingRoutes");
