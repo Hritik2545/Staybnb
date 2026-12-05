@@ -9,6 +9,29 @@ Staybnb is designed to provide a simple and responsive platform for discovering 
 The application includes a React frontend, a Node.js and Express backend, and a PostgreSQL database.
 
 ## Features
+## Project Screenshots
+
+### 1. Homepage
+
+
+### 2. Login Page
+![Login Page](screenshots/login.png)
+
+### 3. Registration Page
+![Registration Page](screenshots/register.png)
+
+### 4. Property Details
+![Property Details](screenshots/property-details.png)
+
+### 5. Booking Confirmation
+![Booking Confirmation](screenshots/booking-confirmation.png)
+
+### 6. My Bookings
+![My Bookings](screenshots/my-bookings.png)
+
+### 7. Host Dashboard
+![Host Dashboard](screenshots/host-dashboard.png)
+
 
 ### User Features
 - User registration and login
