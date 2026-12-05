@@ -1,0 +1,116 @@
+
+/* =====================================================
+   STAYBNB - GLOBAL STYLES
+   Global styles only.
+   Component-specific styles are maintained in App.css.
+   ===================================================== */
+
+/* Root font and theme */
+:root {
+  font-family: Arial, Helvetica, sans-serif;
+  color: #222222;
+  background: #ffffff;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Consistent sizing for every element */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Full-width page setup */
+html,
+body,
+#root {
+  width: 100%;
+  min-width: 320px;
+  min-height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+/* Remove default root width restrictions */
+#root {
+  max-width: none;
+}
+
+/* HTML settings */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Body settings */
+body {
+  min-height: 100vh;
+  overflow-x: hidden;
+  background: #ffffff;
+}
+
+/* Form controls inherit the site's font */
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+/* Button defaults */
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+/* Link defaults */
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Responsive media elements */
+img,
+svg,
+video {
+  max-width: 100%;
+}
+
+img {
+  display: block;
+  height: auto;
+}
+
+/* Accessible keyboard focus */
+:focus-visible {
+  outline: 2px solid #ff385c;
+  outline-offset: 2px;
+}
+
+/* Prevent unwanted text overflow */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p {
+  overflow-wrap: break-word;
+}
+
+/* Remove default heading and paragraph top margins */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p {
+  margin-top: 0;
+}
