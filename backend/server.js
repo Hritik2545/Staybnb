@@ -17,12 +17,12 @@ const PropertyImage = require("./models/PropertyImage");
 const Review = require("./models/Review");
 
 // Import routes
+// Import routes
 const authRoutes = require("./routes/authRoutes");
-const propertyRoutes = require("./Routes/propertyRoutes");
-const favoriteRoutes = require("./Routes/favoriteRoutes");
-const bookingRoutes = require("./Routes/bookingRoutes");
+const propertyRoutes = require("./routes/propertyRoutes");
+const favoriteRoutes = require("./routes/favoriteRoutes");
+const bookingRoutes = require("./routes/bookingRoutes");
 const reviewRoutes = require("./routes/reviewRoutes");
-
 
 
 const app = express();
