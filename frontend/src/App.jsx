@@ -1,4 +1,7 @@
+
 import { BrowserRouter, Routes, Route, Link, useNavigate } from "react-router-dom";
+import { useEffect, useState } from "react";
+
 import Login from "./pages/Login.jsx";
 import Register from "./pages/Register.jsx";
 import Favorites from "./pages/Favorites.jsx";
@@ -8,7 +11,6 @@ import BookingConfirmation from "./pages/BookingConfirmation.jsx";
 import HostDashboard from "./pages/HostDashboard.jsx";
 import AddProperty from "./pages/AddProperty.jsx";
 
-import { useEffect, useState } from "react";
 import {
   fetchProperties,
   fetchFavorites,
@@ -18,6 +20,27 @@ import {
 } from "./api";
 
 import "./App.css";
+
+// Deployed backend URL
+const BACKEND_URL = "https://staybnb-cg0s.onrender.com";
+
+// Convert backend image paths into complete image URLs.
+function getImageUrl(imagePath) {
+  if (!imagePath) {
+    return "https://placehold.co/600x400?text=No+Image";
+  }
+
+  if (
+    imagePath.startsWith("http://") ||
+    imagePath.startsWith("https://")
+  ) {
+    return imagePath;
+  }
+
+  return `${BACKEND_URL}${
+    imagePath.startsWith("/") ? "" : "/"
+  }${imagePath}`;
+}
 
 const categories = [
   { name: "Amazing views", icon: "🏞️" },
@@ -194,6 +217,7 @@ function SearchBar({ onSearch }) {
     <form className="search-bar" onSubmit={handleSubmit}>
       <label className="search-section destination-section">
         <span className="search-label">Where</span>
+
         <input
           type="text"
           placeholder="Search destinations"
@@ -220,6 +244,7 @@ function SearchBar({ onSearch }) {
 
       <label className="search-section guests-section">
         <span className="search-label">Who</span>
+
         <select
           value={guests}
           onChange={(event) => setGuests(event.target.value)}
@@ -328,6 +353,7 @@ function FiltersModal({
             <div className="filter-price-fields">
               <label>
                 <span>Minimum price</span>
+
                 <input
                   type="number"
                   min="0"
@@ -341,6 +367,7 @@ function FiltersModal({
 
               <label>
                 <span>Maximum price</span>
+
                 <input
                   type="number"
                   min="0"
@@ -422,6 +449,11 @@ function PropertyCard({ property, isFavorite, onToggleFavorite }) {
           src={property.image}
           alt={property.title}
           loading="lazy"
+          onError={(event) => {
+            event.currentTarget.onerror = null;
+            event.currentTarget.src =
+              "https://placehold.co/600x400?text=Image+Unavailable";
+          }}
         />
 
         <span className="guest-favorite">Guest favourite</span>
@@ -682,21 +714,17 @@ function Home() {
     }
   }
 
-  // Convert backend image paths into complete image URLs.
+  // Prepare property listings and select the cover image.
   const displayProperties = apiProperties.map((property) => {
+    const images = Array.isArray(property.images)
+      ? property.images
+      : [];
+
     const coverImage =
-      property.images?.find((img) => img.isCover)?.imageUrl ||
-      property.images?.[0]?.imageUrl ||
+      images.find((img) => img?.isCover)?.imageUrl ||
+      images[0]?.imageUrl ||
       property.image ||
       property.imageUrl;
-
-    const imageUrl = coverImage
-      ? coverImage.startsWith("http")
-        ? coverImage
-        : `http://localhost:8000${
-            coverImage.startsWith("/") ? "" : "/"
-          }${coverImage}`
-      : "https://placehold.co/600x400?text=No+Image";
 
     return {
       ...property,
@@ -705,7 +733,7 @@ function Home() {
       location: property.location || "Location unavailable",
       price: Number(property.price) || 0,
       rating: Number(property.rating) || 4.8,
-      image: imageUrl,
+      image: getImageUrl(coverImage),
       distance: property.distance || "Discover this property",
       dates: property.dates || "Available for booking",
       category: property.category || "Amazing views",
@@ -869,11 +897,14 @@ function App() {
         <Route path="/favorites" element={<Favorites />} />
         <Route path="/property/:id" element={<PropertyDetails />} />
         <Route path="/my-bookings" element={<MyBookings />} />
+
         <Route
           path="/booking-confirmation"
           element={<BookingConfirmation />}
         />
+
         <Route path="/host" element={<HostDashboard />} />
+
         <Route
           path="/host/add-property"
           element={<AddProperty />}
