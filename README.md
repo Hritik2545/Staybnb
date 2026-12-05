@@ -12,13 +12,13 @@ The application includes a React frontend, a Node.js and Express backend, and a 
 ## Project Screenshots
 
 ### 1. Homepage
-
+![Homepage](screenshots/HOMEPAGE.png)
 
 ### 2. Login Page
-![Login Page](screenshots/login.png)
+![Login Page](screenshots/LOGIN_SCREEN.png)
 
 ### 3. Registration Page
-![Registration Page](screenshots/register.png)
+![Registration Page](screenshots/REGISTER_SCREEN.png)
 
 ### 4. Property Details
 ![Property Details](screenshots/property-details.png)
@@ -30,7 +30,7 @@ The application includes a React frontend, a Node.js and Express backend, and a 
 ![My Bookings](screenshots/my-bookings.png)
 
 ### 7. Host Dashboard
-![Host Dashboard](screenshots/host-dashboard.png)
+![Host Dashboard](screenshots/HOST_DASHBOARD.png)
 
 
 ### User Features
