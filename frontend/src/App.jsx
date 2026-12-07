@@ -24,9 +24,14 @@ import "./App.css";
 // Deployed backend URL
 const BACKEND_URL = "https://staybnb-cg0s.onrender.com";
 
-// Convert backend image paths into complete image URLs.
-function getImageUrl(imagePath) {
-  if (!imagePath) {
+// Convert a property image (string or image object) into a complete URL.
+function getImageUrl(image) {
+  const imagePath =
+    typeof image === "string"
+      ? image
+      : image?.imageUrl || image?.url || image?.path || image?.image;
+
+  if (typeof imagePath !== "string" || !imagePath.trim()) {
     return "https://placehold.co/600x400?text=No+Image";
   }
 
@@ -37,9 +42,7 @@ function getImageUrl(imagePath) {
     return imagePath;
   }
 
-  return `${BACKEND_URL}${
-    imagePath.startsWith("/") ? "" : "/"
-  }${imagePath}`;
+  return `${BACKEND_URL}${imagePath.startsWith("/") ? "" : "/"}${imagePath}`;
 }
 
 const categories = [
@@ -720,9 +723,10 @@ function Home() {
       ? property.images
       : [];
 
+    // Keep the full image value because it may be a URL string or an object.
     const coverImage =
-      images.find((img) => img?.isCover)?.imageUrl ||
-      images[0]?.imageUrl ||
+      images.find((img) => img && typeof img === "object" && img.isCover) ||
+      images[0] ||
       property.image ||
       property.imageUrl;
 

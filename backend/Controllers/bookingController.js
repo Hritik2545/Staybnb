@@ -155,3 +155,36 @@ exports.cancelBooking = async (req, res) => {
         })
     }
 }
+
+exports.getHostBookings = async (req, res) => {
+    try {
+        const bookings = await Booking.findAll({
+            include: [
+                {
+                    model: Property,
+                    where: {
+                        userId: req.user.id
+                    },
+                    required: true
+                },
+                {
+                    model: require("../models/User"),
+                    attributes: {
+                        exclude: ["password"]
+                    },
+                    required: false
+                }
+            ],
+            order: [["createdAt", "DESC"]]
+        });
+
+        return res.status(200).json(bookings);
+
+    } catch (error) {
+        console.error("Host bookings error:", error);
+
+        return res.status(500).json({
+            message: error.message
+        });
+    }
+};

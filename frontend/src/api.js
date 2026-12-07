@@ -177,6 +177,29 @@ export async function fetchMyBookings(token) {
     return data;
 }
 
+// Get bookings made by guests for the logged-in host's properties
+export async function fetchHostBookings(token) {
+    const response = await fetch(
+        `${API_BASE_URL}/bookings/host-bookings`,
+        {
+            method: "GET",
+            headers: {
+                Authorization: `Bearer ${token}`
+            }
+        }
+    );
+
+    const data = await response.json();
+
+    if (!response.ok) {
+        throw new Error(
+            data.message || "Unable to fetch guest bookings"
+        );
+    }
+
+    return data;
+}
+
 
 
 // Cancel a booking

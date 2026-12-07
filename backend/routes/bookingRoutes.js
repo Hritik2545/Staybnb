@@ -17,6 +17,12 @@ router.get(
     bookingController.getMyBookings
 );
 
+router.get(
+    "/host-bookings",
+    verifyToken,
+    bookingController.getHostBookings
+);
+
 router.delete(
     "/:bookingId",
     verifyToken,
