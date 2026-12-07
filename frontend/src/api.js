@@ -248,6 +248,7 @@ export async function fetchMyProperties(token) {
 }
 
 
+
 // Create Property with Multiple Images
 export async function createProperty(propertyData, token) {
     const response = await fetch(`${API_BASE_URL}/properties`, {
@@ -258,7 +259,17 @@ export async function createProperty(propertyData, token) {
         body: propertyData,
     });
 
-    const data = await response.json();
+    const responseText = await response.text();
+
+    let data;
+
+    try {
+        data = JSON.parse(responseText);
+    } catch {
+        throw new Error(
+            `Server returned a non-JSON response. Status: ${response.status}. Response: ${responseText.slice(0, 300)}`
+        );
+    }
 
     if (!response.ok) {
         throw new Error(data.message || "Unable to create property");
@@ -266,6 +277,7 @@ export async function createProperty(propertyData, token) {
 
     return data;
 }
+
 
 
 // Delete Property
