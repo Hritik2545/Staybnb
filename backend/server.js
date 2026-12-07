@@ -4,7 +4,7 @@ dotenv.config();
 const express = require("express");
 const cors = require("cors");
 
-const path = require("path");
+
 
 const sequelize = require("./config/db");
 
@@ -45,8 +45,7 @@ app.use(cors({
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
-// Static uploads folder
-app.use("/uploads", express.static(path.join(__dirname, "uploads")));
+
 
 // =====================================
 // DATABASE ASSOCIATIONS
@@ -139,6 +138,16 @@ app.use("/api/reviews", reviewRoutes);
 // Test route
 app.get("/", (req, res) => {
     res.send("Staybnb API is running successfully!");
+});
+
+// GLOBAL ERROR HANDLER
+app.use((err, req, res, next) => {
+    console.error("GLOBAL SERVER ERROR:");
+    console.error(err.stack || err);
+
+    res.status(err.http_code || err.status || 500).json({
+        message: err.message || "Internal Server Error"
+    });
 });
 
 // =====================================
