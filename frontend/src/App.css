@@ -3819,3 +3819,111 @@ iframe {
     transition-duration: 0.01ms !important;
   }
 }
+
+
+/* =====================================
+   STAYBNB MOBILE HOST NAVIGATION FIX
+===================================== */
+
+.profile-menu-container {
+  position: relative;
+}
+
+.profile-dropdown {
+  position: absolute;
+  top: calc(100% + 12px);
+  right: 0;
+  z-index: 9999;
+  width: 240px;
+  max-width: calc(100vw - 24px);
+  padding: 12px;
+  background: #ffffff;
+  border: 1px solid #eeeeee;
+  border-radius: 14px;
+  box-shadow: 0 5px 25px rgba(0, 0, 0, 0.15);
+}
+
+.profile-dropdown a,
+.profile-dropdown button {
+  display: block;
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: #222222;
+  font-family: inherit;
+  font-size: 14px;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.profile-dropdown a:hover,
+.profile-dropdown button:hover {
+  background: #f7f7f7;
+}
+
+.profile-user-info {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 10px;
+  overflow-wrap: anywhere;
+}
+
+.profile-user-info span {
+  color: #717171;
+  font-size: 12px;
+}
+
+.profile-dropdown-divider {
+  height: 1px;
+  margin: 8px 0;
+  background: #eeeeee;
+}
+
+.profile-logout {
+  color: #e03150 !important;
+}
+
+@media (max-width: 760px) {
+  .host-button {
+    display: none;
+  }
+
+  .profile-dropdown {
+    position: absolute;
+    top: calc(100% + 10px);
+    right: 0;
+    width: 230px;
+  }
+}
+
+
+/* ===== FIX: SHOW BECOME A HOST ON MOBILE ===== */
+
+@media (max-width: 760px) {
+  .host-button {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    padding: 9px 10px;
+    font-size: 12px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+}
+
+@media (max-width: 480px) {
+  .host-button {
+    padding: 8px 7px;
+    font-size: 11px;
+  }
+}
