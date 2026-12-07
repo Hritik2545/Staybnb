@@ -28,22 +28,14 @@ function validateCoordinates(latitude, longitude) {
     const lat = Number(latitude);
     const lng = Number(longitude);
 
-    if (
-        !Number.isFinite(lat) ||
-        lat < -90 ||
-        lat > 90
-    ) {
+    if (!Number.isFinite(lat) || lat < -90 || lat > 90) {
         return {
             valid: false,
             message: "Invalid latitude. It must be between -90 and 90."
         };
     }
 
-    if (
-        !Number.isFinite(lng) ||
-        lng < -180 ||
-        lng > 180
-    ) {
+    if (!Number.isFinite(lng) || lng < -180 || lng > 180) {
         return {
             valid: false,
             message: "Invalid longitude. It must be between -180 and 180."
@@ -57,8 +49,7 @@ function validateCoordinates(latitude, longitude) {
     };
 }
 
-
-// CREATE PROPERTY WITH MULTIPLE IMAGES
+// CREATE PROPERTY WITH MULTIPLE CLOUDINARY IMAGES
 exports.createProperty = async (req, res) => {
     try {
         const {
@@ -70,10 +61,7 @@ exports.createProperty = async (req, res) => {
             longitude
         } = req.body;
 
-        const coordinates = validateCoordinates(
-            latitude,
-            longitude
-        );
+        const coordinates = validateCoordinates(latitude, longitude);
 
         if (!coordinates.valid) {
             return res.status(400).json({
@@ -89,7 +77,8 @@ exports.createProperty = async (req, res) => {
             });
         }
 
-        const coverImage = `/uploads/${files[0].filename}`;
+        // Cloudinary returns the permanent image URL in file.path
+        const coverImage = files[0].path;
 
         const property = await Property.create({
             title,
@@ -104,7 +93,7 @@ exports.createProperty = async (req, res) => {
 
         const imageRecords = files.map((file, index) => ({
             propertyId: property.id,
-            imageUrl: `/uploads/${file.filename}`,
+            imageUrl: file.path,
             isCover: index === 0
         }));
 
@@ -117,7 +106,7 @@ exports.createProperty = async (req, res) => {
             }]
         });
 
-        res.status(201).json({
+        return res.status(201).json({
             message: "Property created successfully",
             property: createdProperty
         });
@@ -125,12 +114,11 @@ exports.createProperty = async (req, res) => {
     } catch (error) {
         console.error("Create property error:", error);
 
-        res.status(500).json({
+        return res.status(500).json({
             message: error.message
         });
     }
 };
-
 
 // GET ALL PROPERTIES
 exports.getAllProperties = async (req, res) => {
@@ -142,15 +130,14 @@ exports.getAllProperties = async (req, res) => {
             }]
         });
 
-        res.status(200).json(properties);
+        return res.status(200).json(properties);
 
     } catch (error) {
-        res.status(500).json({
+        return res.status(500).json({
             message: error.message
         });
     }
 };
-
 
 // GET SINGLE PROPERTY
 exports.getPropertyByID = async (req, res) => {
@@ -168,15 +155,14 @@ exports.getPropertyByID = async (req, res) => {
             });
         }
 
-        res.status(200).json(property);
+        return res.status(200).json(property);
 
     } catch (error) {
-        res.status(500).json({
+        return res.status(500).json({
             message: error.message
         });
     }
 };
-
 
 // UPDATE PROPERTY
 exports.updateProperty = async (req, res) => {
@@ -205,10 +191,7 @@ exports.updateProperty = async (req, res) => {
             longitude
         } = req.body;
 
-        const coordinates = validateCoordinates(
-            latitude,
-            longitude
-        );
+        const coordinates = validateCoordinates(latitude, longitude);
 
         if (!coordinates.valid) {
             return res.status(400).json({
@@ -227,7 +210,7 @@ exports.updateProperty = async (req, res) => {
 
         await property.update(updatedData);
 
-        res.status(200).json({
+        return res.status(200).json({
             message: "Property updated successfully",
             property
         });
@@ -235,12 +218,11 @@ exports.updateProperty = async (req, res) => {
     } catch (error) {
         console.error("Update property error:", error);
 
-        res.status(500).json({
+        return res.status(500).json({
             message: error.message
         });
     }
 };
-
 
 // DELETE PROPERTY
 exports.deleteProperty = async (req, res) => {
@@ -262,17 +244,16 @@ exports.deleteProperty = async (req, res) => {
 
         await property.destroy();
 
-        res.status(200).json({
+        return res.status(200).json({
             message: "Property deleted successfully"
         });
 
     } catch (error) {
-        res.status(500).json({
+        return res.status(500).json({
             message: error.message
         });
     }
 };
-
 
 // GET LOGGED-IN HOST'S PROPERTIES
 exports.getMyProperties = async (req, res) => {
@@ -287,10 +268,10 @@ exports.getMyProperties = async (req, res) => {
             }]
         });
 
-        res.status(200).json(properties);
+        return res.status(200).json(properties);
 
     } catch (error) {
-        res.status(500).json({
+        return res.status(500).json({
             message: error.message
         });
     }
